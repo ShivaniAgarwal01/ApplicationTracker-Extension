@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extension Options</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    .settings-group {
+      margin: 20px 0;
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: 4px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      color: #555;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #0073b1;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #005885;
+    }
+
+    .success {
+      padding: 10px;
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      border-radius: 4px;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Job Application Tracker - Settings</h1>
+
+  <div class="settings-group">
+    <label>Backend API URL</label>
+    <input type="text" id="apiUrl" placeholder="http://localhost:5000">
+    <button onclick="saveSettings()">Save Settings</button>
+    <div class="success" id="successMessage">Settings saved successfully!</div>
+  </div>
+
+  <div class="settings-group">
+    <h3>About</h3>
+    <p>Version: 1.0.0</p>
+    <p>This extension helps you track and manage your job applications across LinkedIn, Indeed, and company career pages.</p>
+  </div>
+
+  <script>
+    // Load settings
+    chrome.storage.local.get('apiUrl', (result) => {
+      if (result.apiUrl) {
+        document.getElementById('apiUrl').value = result.apiUrl;
+      }
+    });
+
+    function saveSettings() {
+      const apiUrl = document.getElementById('apiUrl').value;
+      chrome.storage.local.set({ apiUrl }, () => {
+        const successMsg = document.getElementById('successMessage');
+        successMsg.style.display = 'block';
+        setTimeout(() => {
+          successMsg.style.display = 'none';
+        }, 3000);
+      });
+    }
+  </script>
+</body>
+</html>
